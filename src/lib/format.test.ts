@@ -9,6 +9,7 @@ import {
   monthWithDe,
   parseDecimal,
   parseInteger,
+  weekdayMin,
 } from './format'
 
 describe('formatNumber', () => {
@@ -64,5 +65,11 @@ describe('durades', () => {
     expect(formatClock(65)).toBe('1:05')
     expect(formatClock(0.2)).toBe('0:01')
     expect(formatClock(-3)).toBe('0:00')
+  })
+})
+
+describe('weekdayMin', () => {
+  it('abreviatura de dues lletres, com Date.getDay()', () => {
+    expect([1, 2, 3, 4, 5, 6, 0].map(weekdayMin)).toEqual(['Dl', 'Dt', 'Dc', 'Dj', 'Dv', 'Ds', 'Dg'])
   })
 })

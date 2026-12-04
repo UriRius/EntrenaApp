@@ -13,6 +13,11 @@ temporitzador. Idea completa i decisions: [BRIEF.md](BRIEF.md).
 això cada sèrie es guarda neta (pes + reps), cada sessió guarda el pes corporal del dia i
 cada exercici manté el vincle amb els músculs del catàleg.
 
+**Gamificació (des del 2026-12-04):** pestanya Rangs amb mapa del cos i un rang per grup
+muscular (`src/lib/ranks.ts`: punts per sèries fetes, mesuren feina, no força) i la ratxa
+🔥 (`src/lib/streak.ts`: dies d'entrenament marcats al perfil). Els nivells de força
+(strengthlevel) segueixen sent la v2.
+
 ## Stack
 | Capa | Tria |
 |---|---|
@@ -28,7 +33,7 @@ cada exercici manté el vincle amb els músculs del catàleg.
 
 ## Estructura
 ```
-src/app/        rutes: (tabs)/ index·history·progress·profile, routine/[id], session/[id],
+src/app/        rutes: (tabs)/ index·ranks·history·progress·profile, routine/[id], session/[id],
                 exercise/[id], pick-exercise
 src/lib/        lògica PURA + tests Vitest (cap import de React Native)
 src/db/         schema.ts (migracions) · queries.ts (tot l'SQL)

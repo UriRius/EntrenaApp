@@ -5,6 +5,7 @@ import type { ColorValue } from 'react-native'
 import { t } from '@/i18n'
 import { colors } from '@/theme/tokens'
 import type { IconName } from '@/ui'
+import { StreakBadge } from '@/ui/StreakBadge'
 
 function TabIcon({ name, color, size }: { name: IconName; color: ColorValue; size: number }) {
   return <Ionicons name={name} size={size} color={color as string} />
@@ -29,9 +30,11 @@ export default function TabsLayout() {
         headerTitleStyle: { fontWeight: '800', fontSize: 22 },
         headerShadowVisible: false,
         sceneStyle: { backgroundColor: colors.canvas },
+        headerRight: () => <StreakBadge />,
       }}
     >
       <Tabs.Screen name="index" options={{ title: t('tab.train'), tabBarIcon: icon('barbell') }} />
+      <Tabs.Screen name="ranks" options={{ title: t('tab.ranks'), tabBarIcon: icon('trophy-outline') }} />
       <Tabs.Screen name="history" options={{ title: t('tab.history'), tabBarIcon: icon('calendar-outline') }} />
       <Tabs.Screen name="progress" options={{ title: t('tab.progress'), tabBarIcon: icon('stats-chart') }} />
       <Tabs.Screen name="profile" options={{ title: t('tab.profile'), tabBarIcon: icon('person-outline') }} />

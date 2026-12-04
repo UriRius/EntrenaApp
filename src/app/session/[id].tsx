@@ -5,7 +5,7 @@ import type { SQLiteDatabase } from 'expo-sqlite'
 import { useState } from 'react'
 import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native'
 
-import { displayName, exerciseIsBodyweight } from '@/catalog'
+import { displayName, exerciseIsBodyweight, getExercise } from '@/catalog'
 import {
   addSet,
   deleteSession,
@@ -16,6 +16,8 @@ import {
   lastTimeFor,
   removeSessionExercise,
   removeSet,
+  setRows,
+  trainedSessionTimes,
   updateSet,
   type ExercisePref,
   type LastTime,
@@ -25,11 +27,14 @@ import { timestamp, useData } from '@/hooks/useData'
 import { t } from '@/i18n'
 import { equivalence, roundCount } from '@/lib/equivalences'
 import { formatDuration, formatKg, formatLongDate, formatNumber, formatShortDate, parseDecimal, parseInteger } from '@/lib/format'
+import { musclePoints, rankUps } from '@/lib/ranks'
 import { suggestion, volume, type PlannedValue, type SetRow } from '@/lib/stats'
+import { streak } from '@/lib/streak'
 import { RestBar, useRestTimer } from '@/rest/RestTimer'
 import { colors, fontSize, radius, space } from '@/theme/tokens'
 import { Body, Button, Card, ExerciseImage, IconButton, Muted, Row, Screen } from '@/ui'
 import { confirm, inform } from '@/ui/dialogs'
+import { firesText } from '@/ui/StreakBadge'
 
 async function load(db: SQLiteDatabase, id: number) {
   const session = await getSession(db, id)
@@ -70,9 +75,18 @@ export default function SessionScreen() {
       )
       const v = volume(rows)
       const eq = equivalence(v.totalKg)
+      // Gamificació: grups que han pujat de rang amb aquesta sessió, i la ratxa.
+      const all = await setRows(db, exerciseIsBodyweight)
+      const ups = rankUps(
+        musclePoints(all.filter(r => r.sessionId !== id), getExercise),
+        musclePoints(all, getExercise),
+      )
+      const st = streak(await trainedSessionTimes(db), profile.trainingDays, timestamp())
       const body = [
         t('session.finishedBody', { total: formatKg(v.totalKg, 0), sets: v.sets }),
         eq ? t('session.finishedEquivalence', { thing: thingText(eq.count, eq.thing) }) : '',
+        st && st.fires > 0 ? t('session.finishedStreak', { fires: firesText(st.fires) }) : '',
+        ...ups.map(u => t('session.rankUp', { muscle: t(`muscle.${u.group}` as const), rank: t(`rank.${u.to}` as const) })),
       ]
         .filter(Boolean)
         .join('\n')

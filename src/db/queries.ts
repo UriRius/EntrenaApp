@@ -2,6 +2,7 @@
 import type { SQLiteDatabase } from 'expo-sqlite'
 
 import type { SetRow } from '@/lib/stats'
+import { formatWeekdays, parseWeekdays, type Weekday } from '@/lib/streak'
 
 type Db = SQLiteDatabase
 const now = () => Date.now()
@@ -11,13 +12,23 @@ const now = () => Date.now()
 export interface Profile {
   bodyweightKg: number | null
   defaultRestS: number
+  /** Dies d'entrenament (ratxa), dilluns primer. */
+  trainingDays: Weekday[]
 }
 
 export async function getProfile(db: Db): Promise<Profile> {
-  const r = await db.getFirstAsync<{ bodyweight_kg: number | null; default_rest_s: number }>(
-    'SELECT bodyweight_kg, default_rest_s FROM profile WHERE id = 1',
+  const r = await db.getFirstAsync<{ bodyweight_kg: number | null; default_rest_s: number; training_days: string | null }>(
+    'SELECT bodyweight_kg, default_rest_s, training_days FROM profile WHERE id = 1',
   )
-  return { bodyweightKg: r?.bodyweight_kg ?? null, defaultRestS: r?.default_rest_s ?? 90 }
+  return {
+    bodyweightKg: r?.bodyweight_kg ?? null,
+    defaultRestS: r?.default_rest_s ?? 90,
+    trainingDays: parseWeekdays(r?.training_days),
+  }
+}
+
+export async function setTrainingDays(db: Db, days: readonly Weekday[]): Promise<void> {
+  await db.runAsync('UPDATE profile SET training_days = ? WHERE id = 1', formatWeekdays(days))
 }
 
 export async function setBodyweight(db: Db, kg: number | null): Promise<void> {
@@ -419,6 +430,16 @@ export async function setRows(
     bodyweightKg: r.bodyweight_kg,
     isBodyweight: isBodyweight(r.exercise_id),
   }))
+}
+
+/** Inici de cada sessió amb alguna sèrie comptada (per a la ratxa). */
+export async function trainedSessionTimes(db: Db): Promise<number[]> {
+  const rows = await db.getAllAsync<{ started_at: number }>(
+    `SELECT s.started_at FROM session s
+     WHERE EXISTS (SELECT 1 FROM session_exercise se JOIN set_entry st ON st.session_exercise_id = se.id
+                   WHERE se.session_id = s.id AND st.reps > 0)`,
+  )
+  return rows.map(r => r.started_at)
 }
 
 /** Exercicis que surten a alguna rutina (per descarregar-ne els GIF). */

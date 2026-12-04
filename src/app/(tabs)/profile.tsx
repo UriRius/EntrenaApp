@@ -1,10 +1,12 @@
 import Constants from 'expo-constants'
 
-import { getProfile, setBodyweight, setDefaultRest } from '@/db/queries'
+import { getProfile, setBodyweight, setDefaultRest, setTrainingDays } from '@/db/queries'
 import { useData } from '@/hooks/useData'
 import { t } from '@/i18n'
-import { formatNumber, parseDecimal } from '@/lib/format'
-import { Card, Heading, Muted, SavedField, Screen, SectionLabel, Stepper } from '@/ui'
+import { formatNumber, parseDecimal, weekdayMin } from '@/lib/format'
+import { WEEK_ORDER, type Weekday } from '@/lib/streak'
+import { space } from '@/theme/tokens'
+import { Card, Chip, Heading, Muted, Row, SavedField, Screen, SectionLabel, Stepper } from '@/ui'
 
 export default function ProfileScreen() {
   const { data, reload, db } = useData(getProfile)
@@ -19,8 +21,22 @@ export default function ProfileScreen() {
     return kg && kg > 0 ? formatNumber(kg) : ''
   }
 
+  async function toggleDay(day: Weekday) {
+    const days = data!.trainingDays.includes(day) ? data!.trainingDays.filter(d => d !== day) : [...data!.trainingDays, day]
+    await setTrainingDays(db, days)
+    await reload()
+  }
+
   return (
     <Screen>
+      <SectionLabel>{t('profile.trainingDays')}</SectionLabel>
+      <Row gap={space[2]} style={{ flexWrap: 'wrap' }}>
+        {WEEK_ORDER.map(day => (
+          <Chip key={day} label={weekdayMin(day)} selected={data.trainingDays.includes(day)} onPress={() => toggleDay(day)} />
+        ))}
+      </Row>
+      <Muted>{t('profile.trainingDaysHelp')}</Muted>
+
       <SectionLabel>{t('profile.bodyweight')}</SectionLabel>
       <SavedField
         key={weightText}

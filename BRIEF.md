@@ -39,6 +39,7 @@ mirar el progrés.
 | Temps de descans per defecte | ajustos (90 s), modificable per exercici | número | 2 |
 | Perfil: sexe, any de naixement, pes corporal | l'usuari, opcional | enum / números | v2 (nivells) i pes corporal dels exercicis sense pes |
 | Pes corporal del dia de la sessió | còpia del perfil en començar la sessió (l'històric no canvia si actualitzes el pes) | número | 4 |
+| Dies d'entrenament (2026-12-04) | l'usuari, al perfil (p. ex. dl, dc, dv) | dies de la setmana | ratxa 🔥 |
 
 Derivat, mai preguntat: pes total mogut (pes × reps), rècords, 1RM estimat,
 última vegada.
@@ -99,7 +100,8 @@ grans.
   com es calcula.
 - Gràfic de progrés: pes màxim de cada sessió i rècord. El 1RM estimat
   (fórmula d'Epley) es mostra a part i sempre marcat com a «estimat».
-- Navegació: 4 pestanyes — **Entrenar**, **Historial**, **Progrés**, **Perfil**.
+- Navegació: 4 pestanyes — **Entrenar**, **Historial**, **Progrés**, **Perfil**
+  (des del 2026-12-04, 5: s'hi afegeix **Rangs** després d'Entrenar).
 - El repo ha de ser **privat**: les condicions d'ús de les imatges d'ExerciseDB
   no s'han pogut llegir. Per a ús personal el risc és baix, però el catàleg no
   es pot redistribuir.
@@ -113,3 +115,16 @@ grans.
 | APK | EAS Build al núvol, perfil `apk` (gratis, sense Android Studio) |
 | Perfil a la v1 | Només pes corporal i descans per defecte. Sexe i any de naixement s'afegeixen amb els nivells (v2), quan tinguin una pantalla que els llegeixi |
 | Identificador de l'app | `com.oriol.entrena` (no es pot canviar sense perdre les dades instal·lades) |
+
+## Decisions preses (2026-12-04) — gamificació
+Petició de l'Oriol: rànquing per grup muscular amb rangs (a partir d'una captura d'una
+altra app) i una ratxa de foc segons els dies d'entrenament.
+
+| Decisió | Triat (canviable) |
+|---|---|
+| Rangs | 9, cadascun amb insígnia i color propis: Ferro, Bronze, Plata, Or, Robí, Maragda, Diamant, Campió, Llegenda |
+| Com es guanyen | Punts per sèrie feta: 1 als músculs principals de l'exercici, ½ als secundaris (catàleg). Acumulatius: el rang només puja. Mesura feina, no força: funciona amb qualsevol exercici, també màquines, i no cal demanar sexe ni edat |
+| Llindars | 20 · 50 · 100 · 175 · 275 · 400 · 600 · 900 punts (un grup principal fa ~10 punts/setmana amb 3 dies) |
+| Grups mostrats | Els de les rutines i els que tenen punts (16 grups del mapa) |
+| Ratxa | Cada dia entrenat és un foc. Setmana (dl–dg) complerta = tants dies entrenats com dies marcats; canviar un dia per un altre també compta. Focs = dies de la setmana actual + setmanes complertes seguides d'abans. La setmana actual no trenca la ratxa fins que s'acaba |
+| On es veu | 🔥 a la capçalera de totes les pestanyes; detall a Rangs; ratxa i pujades de rang al missatge d'acabar la sessió |

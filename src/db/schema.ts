@@ -69,6 +69,11 @@ const MIGRATIONS: string[] = [
   );
   CREATE INDEX set_entry_se ON set_entry(session_exercise_id, position);
   `,
+  // 2 — dies d'entrenament del perfil (ratxa). Dies separats per comes com Date.getDay():
+  // 0 = diumenge … 6 = dissabte ("1,3,5" = dl, dc, dv). NULL = cap dia marcat.
+  `
+  ALTER TABLE profile ADD COLUMN training_days TEXT;
+  `,
 ]
 
 export async function migrate(db: SQLiteDatabase): Promise<void> {

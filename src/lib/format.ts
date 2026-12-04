@@ -36,6 +36,12 @@ const MONTHS_SHORT = ['gen.', 'febr.', 'març', 'abr.', 'maig', 'juny', 'jul.', 
 const MONTHS = ['gener', 'febrer', 'març', 'abril', 'maig', 'juny', 'juliol', 'agost', 'setembre', 'octubre', 'novembre', 'desembre']
 const WEEKDAYS = ['diumenge', 'dilluns', 'dimarts', 'dimecres', 'dijous', 'divendres', 'dissabte']
 const WEEKDAYS_SHORT = ['dg.', 'dl.', 'dt.', 'dc.', 'dj.', 'dv.', 'ds.']
+const WEEKDAYS_MIN = ['Dg', 'Dl', 'Dt', 'Dc', 'Dj', 'Dv', 'Ds']
+
+/** Dia de la setmana com Date.getDay() → "Dl" (selector de dies, ratxa). */
+export function weekdayMin(day: number): string {
+  return WEEKDAYS_MIN[day]
+}
 
 /** "de novembre" / "d'octubre" (apòstrof davant de vocal). */
 export function monthWithDe(month: number): string {

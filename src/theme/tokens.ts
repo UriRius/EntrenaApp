@@ -30,7 +30,19 @@ export interface ColorTokens {
   /** Fons darrere dels GIF d'ExerciseDB, que són sobre blanc: evita vores fosques. */
   imageBackdrop: string
   chart: { line: string; point: string; grid: string; axis: string }
+  /** Ratxa: flama encesa (taronja) i el seu nucli. */
+  fire: string
+  fireCore: string
+  /** Mapa del cos: parts neutres (cap, mans) i músculs sense rang. */
+  map: { neutral: string; unranked: string }
+  /**
+   * Un color per rang (mateixes claus que RankKey a src/lib/ranks.ts). `fill` pinta el
+   * múscul i el nom del rang (contrast provat); `light`/`dark` fan el degradat de la insígnia.
+   */
+  rank: Record<RankColorKey, { fill: string; light: string; dark: string }>
 }
+
+export type RankColorKey = 'iron' | 'bronze' | 'silver' | 'gold' | 'ruby' | 'emerald' | 'diamond' | 'champion' | 'legend'
 
 export const colors: ColorTokens = {
   canvas: '#0D0E10',
@@ -53,6 +65,20 @@ export const colors: ColorTokens = {
   danger: '#F27070',
   imageBackdrop: '#FFFFFF',
   chart: { line: '#C5F04A', point: '#D9F78A', grid: '#2A2E33', axis: '#8C929A' },
+  fire: '#FF8A3D',
+  fireCore: '#FFD166',
+  map: { neutral: '#30343A', unranked: '#4A5058' },
+  rank: {
+    iron: { fill: '#9AA3AD', light: '#D3D8DE', dark: '#5B636C' },
+    bronze: { fill: '#D08A4E', light: '#F2B88A', dark: '#7E4A22' },
+    silver: { fill: '#DCE3EA', light: '#FFFFFF', dark: '#8D99A6' },
+    gold: { fill: '#F5C542', light: '#FFE9A3', dark: '#A87A0C' },
+    ruby: { fill: '#F0566A', light: '#FFA3AE', dark: '#9C1A2E' },
+    emerald: { fill: '#34CF8A', light: '#9BF2C6', dark: '#11734A' },
+    diamond: { fill: '#5CC8F2', light: '#C4EEFF', dark: '#1F6E99' },
+    champion: { fill: '#B48CFF', light: '#DCC9FF', dark: '#5B2FB0' },
+    legend: { fill: '#C5F04A', light: '#F0FFC2', dark: '#5E7A12' }, // la llima de l'app
+  },
 }
 
 export const space = { 1: 4, 2: 8, 3: 12, 4: 16, 5: 20, 6: 24, 8: 32, 10: 40 } as const
